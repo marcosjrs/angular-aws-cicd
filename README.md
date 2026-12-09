@@ -1,59 +1,92 @@
-# AngularAwsCicd
+# AngularAwsCicd - Proyecto de Prueba de Conocimientos en Despliegue AWS
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Este es un proyecto de aprendizaje para explorar y poner en práctica la arquitectura de AWS en el despliegue de aplicaciones Angular modernas, aplicando mejores prácticas de la industria y automatización CI/CD.
 
-## Development server
+## 📋 Propósito del Proyecto
 
-To start a local development server, run:
+Este proyecto pone en práctica un setup real de producción para desplegar una Aplicación de Una Sola Página (SPA) usando Angular, con énfasis en:
+- **Infraestructura en la nube AWS** y mejores prácticas
+- **Seguridad y control de acceso** (IAM)
+- **Entrega de contenido global** (CloudFront + S3)
+- **Integración y Despliegue Continuos** (GitHub Actions)
+
+## 🏗️ Arquitectura AWS
+
+La aplicación implementa un pipeline de despliegue moderno, seguro y automatizado:
+
+### **1. Gobernanza y Seguridad (IAM)**
+- Separación de responsabilidades: El usuario administrador personal (con `AdministratorAccess`) se mantiene separado del usuario programático de despliegue (`github-actions-deploy`)
+- Implementación del **principio de privilegio mínimo**: El usuario de despliegue tiene permisos restringidos únicamente al bucket S3 y a la distribución de CloudFront
+- Enfoque de seguridad primero en la gestión de recursos AWS
+
+### **2. Almacenamiento Privado y Distribución Global (S3 + CloudFront)**
+- **Bucket S3 privado**: Completamente restringido del acceso público
+- **Origin Access Control (OAC)**: Comunicación segura entre CloudFront y S3
+- **Aplicación de HTTPS**: Redirección automática y protocolos seguros
+- **Manejo de rutas SPA**: Respuestas de error personalizadas (403, 404 → /index.html con estado 200) para soportar el enrutamiento del lado cliente de Angular
+
+### **3. Despliegue Continuo Automatizado (GitHub Actions)**
+- Compilación y despliegue automático en cada `push` a `main`
+- Compilación de Angular en grado de producción
+- Sincronización de artefactos a S3 con bandera `--delete` para despliegues limpios
+- Invalidación de caché de CloudFront para actualizaciones de contenido instantáneas
+- Despliegues sin tiempo de inactividad
+
+---
+
+## Servidor de desarrollo
+
+
+Para iniciar un servidor de desarrollo local, ejecuta:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Una vez que el servidor esté en ejecución, abre tu navegador y navega a `http://localhost:4200/`. La aplicación se recargará automáticamente cada vez que modifiques cualquiera de los archivos fuente.
 
-## Code scaffolding
+## Generación de código
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Angular CLI incluye herramientas potentes de generación de código. Para generar un nuevo componente, ejecuta:
 
 ```bash
-ng generate component component-name
+ng generate component nombre-componente
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Para obtener una lista completa de esquemáticos disponibles (como `components`, `directives` o `pipes`), ejecuta:
 
 ```bash
 ng generate --help
 ```
 
-## Building
+## Compilación
 
-To build the project run:
+Para compilar el proyecto, ejecuta:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Esto compilará tu proyecto y almacenará los artefactos de compilación en el directorio `dist/`. Por defecto, la compilación de producción optimiza tu aplicación para rendimiento y velocidad.
 
-## Running unit tests
+## Ejecución de pruebas unitarias
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Para ejecutar pruebas unitarias con el corredor de pruebas [Vitest](https://vitest.dev/), utiliza el siguiente comando:
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+## Ejecución de pruebas de integración
 
-For end-to-end (e2e) testing, run:
+Para pruebas de integración (e2e), ejecuta:
 
 ```bash
 ng e2e
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Angular CLI no incluye un framework de pruebas de integración por defecto. Puedes elegir el que mejor se adapte a tus necesidades.
 
-## Additional Resources
+## Recursos Adicionales
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Para más información sobre el uso de Angular CLI, incluyendo referencias detalladas de comandos, visita la página de [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli).
